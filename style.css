@@ -1,0 +1,41 @@
+.navbar{
+    background-color: #C1A776;
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+}
+
+.navbar a {
+    margin-right: 30px;
+    text-decoration: none;
+    color: white;
+    font-size: 22px;
+}
+
+.hero-section{
+    background-image: url('Header.png');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    position: relative;
+    color: white;
+
+}
+
+.title{
+    position: absolute;
+    top: 13%;
+    left: 17%;
+}
+
+.title h1 {
+    font-size: 80px;
+    margin: 0;
+    font-weight: 300;
+}
+
+.title h2 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 300;
+}

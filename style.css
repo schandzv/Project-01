@@ -39,3 +39,59 @@
     margin: 0;
     font-weight: 300;
 }
+
+div.aboutus {
+  width:100%;
+  overflow:auto;
+}
+.aboutus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 10%;
+  background-color: #f9f5ef;
+  gap: 60px;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: flex;
+  gap: 40px;
+}
+
+.stat h3 {
+  font-size: 28px;
+  color: #C1A776;
+  margin: 0;
+}
+
+.stat span {
+  font-size: 14px;
+  color: #777;
+}
+
+.about-img {
+  flex: 1;
+}
+
+.about-img img {
+  width: 85%;      
+  max-width: 420px;
+  border-radius: 15px;
+}
+
+

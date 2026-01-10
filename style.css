@@ -120,3 +120,67 @@
   border-radius: 15px;
 }
 
+/* OUR ROOMS */
+
+.rooms {
+  padding: 100px 10%;
+  background-color: #fff;
+}
+
+.rooms-header h2 {
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #C1A776;
+}
+
+.rooms-header h1 {
+  font-size: 42px;
+  margin: 10px 0 50px;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.room-card {
+  background: #f9f5ef;
+  padding: 30px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-6px);
+}
+
+.room-card h3 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.room-card p {
+  color: #777;
+  margin-bottom: 15px;
+}
+
+/* PEEK */
+.room-peek {
+  display: none;
+  margin-top: 20px;
+}
+
+.room-peek img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.room-peek ul {
+  padding-left: 18px;
+  color: #555;
+}
+

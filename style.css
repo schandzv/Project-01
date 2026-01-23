@@ -1,22 +1,31 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
 .navbar {
   display: flex;
   align-items: center;
-  gap: 30px;
-  padding: 15px 40px;
+  padding: 15px 60px;
   background-color: #C1A776;
 }
 
+.nav-left {
+  flex: 0.1;
+}
+
 .logo {
-  height: 40px;
+  height: 50px;
   cursor: pointer;
 }
 
 .nav-menu {
   display: flex;
-  gap: 25px;
+  gap: 30px;
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
 .nav-menu a {
@@ -26,7 +35,7 @@
 }
 
 /* HERO */
-.hero-section{
+.hero-section {
   background-image: url('Header.png');
   background-size: cover;
   background-position: center;
@@ -35,7 +44,7 @@
   color: white;
 }
 
-.title{
+.title {
   position: absolute;
   top: 13%;
   left: 17%;
@@ -120,25 +129,72 @@
   border-radius: 15px;
 }
 
-/* OUR ROOMS */
-
+/* ROOMS */
 .rooms {
   padding: 100px 10%;
   background-color: #fff;
 }
 
-.rooms-header h2 {
-  font-size: 16px;
-  letter-spacing: 2px;
+.rooms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.rooms-text {
+  max-width: 600px;
+}
+
+.section-line {
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #C1A776;
+  margin-bottom: 12px;
+}
+
+.rooms-text h2 {
+  font-size: 14px;
+  letter-spacing: 3px;
   text-transform: uppercase;
+  color: #C1A776;
+  margin-bottom: 6px;
+}
+
+.rooms-text h1 {
+  font-size: 42px;
+  font-weight: 600;
+  color: #222;
+}
+
+.rooms-text h1 span {
   color: #C1A776;
 }
 
-.rooms-header h1 {
-  font-size: 42px;
-  margin: 10px 0 50px;
+/* MINI PREVIEW IMAGE */
+.rooms-preview {
+  width: 260px;
+  height: 160px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
+.rooms-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rooms-preview:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+}
+
+/* ROOM CARDS */
 .rooms-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -146,89 +202,66 @@
 }
 
 .room-card {
-  background: #f9f5ef;
-  padding: 30px;
-  border-radius: 18px;
-  cursor: pointer;
-  transition: 0.3s ease;
+  position: relative;
+  height: 280px;
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  display: flex;
+  align-items: flex-end;
 }
 
 .room-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
 }
 
-.room-card h3 {
-  font-size: 24px;
-  margin-bottom: 5px;
-}
-
-.room-card p {
-  color: #777;
-  margin-bottom: 15px;
-}
-
-.room-card {
-  position: relative;
+/* Overlay */
+.room-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15));
+  transition: background 0.35s ease;
   z-index: 1;
 }
 
-.room-card:hover h3 {
-  color: #C1A776;
+.room-card:hover .room-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.25));
 }
 
-.room-card::after {
-  content: "View Room →";
-  display: block;
-  margin-top: 10px;
+/* Text */
+.room-text {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding: 20px;
+  transition: transform 0.35s ease;
+}
+
+.room-text h3 {
+  font-size: 26px;
+  margin-bottom: 5px;
+  transition: color 0.35s ease, letter-spacing 0.35s ease;
+}
+
+.room-text p {
   font-size: 14px;
-  color: #999;
+  opacity: 0.9;
+  transition: color 0.35s ease;
 }
 
-
-.room-image {
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  border-radius: 14px;
-  margin-bottom: 15px;
+.room-card:hover .room-text h3 {
+  color: #C1A776;
+  letter-spacing: 1px;
 }
 
-.room-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.room-card:hover .room-text p {
+  color: #f1e6cf;
 }
 
-
-/* PEEK */
-.room-peek {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: all 0.4s ease;
+.room-card:hover .room-text {
+  transform: translateY(-6px);
 }
-
-.room-peek.active {
-  max-height: 500px;
-  opacity: 1;
-}
-
-
-.room-peek img {
-  width: 100%;
-  border-radius: 12px;
-  margin-bottom: 10px;
-}
-
-.room-peek ul {
-  padding-left: 18px;
-  color: #555;
-}
-
-
-.room-card {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
